@@ -1,0 +1,12 @@
+[Unit]
+Description=Mount zmusicv2 logs to tmpfs to protect eMMC
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 30
+ExecStart=/bin/sh -c 'mountpoint -q /zspace/applications/logs/zmusicv2 || mount -t tmpfs -o size=256M tmpfs /zspace/applications/logs/zmusicv2; pkill -f "/zmusicv2" || true'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
